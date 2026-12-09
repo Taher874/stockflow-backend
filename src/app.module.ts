@@ -5,6 +5,7 @@ import { createObserveModule } from '@nestjs/observe';
 import { AuthModule } from './auth/auth.module.js';
 import { AppController } from './app.controller.js';
 import { ProductsModule } from './products/products.module.js';
+import { UsersModule } from './users/users.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -28,6 +29,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     AuthModule,
     ProductsModule,
+    UsersModule,
   ],
   controllers: [AppController],
 })
