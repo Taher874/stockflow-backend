@@ -51,6 +51,7 @@ All routes except `POST /auth/register` and `POST /auth/login` require `Authoriz
 | GET | `/users` | Admin | List staff accounts |
 | POST | `/users` | Admin | Create a staff account (`email`, `password`) |
 | PATCH | `/users/:id/password` | Admin | Reset a staff password (`newPassword`) |
+| DELETE | `/users/:id` | Admin | Remove a staff account |
 
 Product JSON uses the app's field names: `name`, `category`, `price`, `quantity`, and `minStock`. Registration always creates a regular user; public requests cannot grant themselves administrator access.
 

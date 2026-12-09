@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Patch,
@@ -39,5 +40,11 @@ export class UsersController {
   @ApiOperation({ summary: "Reset a staff member's password (admin only)" })
   resetPassword(@Param('id') id: string, @Body() dto: ResetPasswordDto) {
     return this.usersService.resetPassword(id, dto);
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Remove a staff account (admin only)' })
+  removeStaff(@Param('id') id: string) {
+    return this.usersService.removeStaff(id);
   }
 }

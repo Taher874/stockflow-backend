@@ -55,6 +55,18 @@ export class UsersService {
     return { reset: true };
   }
 
+  async removeStaff(id: string): Promise<{ deleted: true }> {
+    if (!isValidObjectId(id)) {
+      throw new NotFoundException('Staff account not found');
+    }
+    // Filtering on role means admin accounts cannot be deleted here
+    const user = await this.users.findOneAndDelete({ _id: id, role: 'user' });
+    if (!user) {
+      throw new NotFoundException('Staff account not found');
+    }
+    return { deleted: true };
+  }
+
   private toPublicUser(user: UserDocument): PublicUser {
     return { id: user._id.toString(), email: user.email, role: user.role };
   }
